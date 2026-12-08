@@ -1311,7 +1311,173 @@
       }
     };
 
-    let currentLang = 'vi';
+    // ======================================================
+	// LEVEL 3 - UPDATED UIPATH OFFICIAL DOCUMENTATION LINKS
+	// Applies to both Vietnamese and English
+	// ======================================================
+	
+	const level3References = {
+	
+	    overview: [
+	        {
+	            text: "UiPath - Modern Excel Activities",
+	            url: "https://docs.uipath.com/activities/other/latest/productivity/studiox-excel"
+	        },
+	        {
+	            text: "UiPath - StudioX Documentation",
+	            url: "https://docs.uipath.com/studiox/standalone/2024.10"
+	        }
+	    ],
+	
+	    skills: [
+	
+	        // 3.1 Formula Automation
+	        [
+	            {
+	                text: "Write Cell - Excel Formulas",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/write-cell-x"
+	            },
+	            {
+	                text: "Modern Excel Activities",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/studiox-excel"
+	            }
+	        ],
+	
+	        // 3.2 Multiple Workbook Processing
+	        [
+	            {
+	                text: "Use Excel File",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/excel-application-card"
+	            },
+	            {
+	                text: "For Each File in Folder",
+	                url: "https://docs.uipath.com/activities/other/latest/user-guide/for-each-file-x"
+	            }
+	        ],
+	
+	        // 3.3 Relative Selectors
+	        [
+	            {
+	                text: "Advanced Descriptor Configuration",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/advanced-descriptor-configuration"
+	            },
+	            {
+	                text: "Anchor Base",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/anchor-base"
+	            }
+	        ],
+	
+	        // 3.4 Table Extraction
+	        [
+	            {
+	                text: "Extract Table Data",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/n-extract-data"
+	            },
+	            {
+	                text: "Table Extraction Wizard",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/table-extraction"
+	            }
+	        ],
+	
+	        // 3.5 Pagination Handling
+	        [
+	            {
+	                text: "Table Extraction - Pagination",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/table-extraction"
+	            },
+	            {
+	                text: "Extract Table Data - Max Pages",
+	                url: "https://docs.uipath.com/activities/other/latest/ui-automation/n-extract-data"
+	            }
+	        ],
+	
+	        // 3.6 Mail Filtering
+	        [
+	            {
+	                text: "For Each Email - StudioX",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/for-each-email-x"
+	            },
+	            {
+	                text: "For Each Email - Microsoft 365",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/office365-email-for-each-email-connections"
+	            }
+	        ],
+	
+	        // 3.7 Attachment Processing
+	        [
+	            {
+	                text: "Save Email Attachments",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/save-mail-attachments-x"
+	            },
+	            {
+	                text: "For Each Email",
+	                url: "https://docs.uipath.com/activities/other/latest/productivity/for-each-email-x"
+	            }
+	        ],
+	
+	        // 3.8 Nested Conditions
+	        [
+	            {
+	                text: "If Activity",
+	                url: "https://docs.uipath.com/activities/other/latest/workflow/if"
+	            },
+	            {
+	                text: "Else If Activity",
+	                url: "https://docs.uipath.com/activities/other/latest/workflow/if-else-if"
+	            }
+	        ],
+	
+	        // 3.9 Validation Rules
+	        [
+	            {
+	                text: "If - Data Validation Conditions",
+	                url: "https://docs.uipath.com/activities/other/latest/workflow/if"
+	            },
+	            {
+	                text: "Else If - Condition Builder",
+	                url: "https://docs.uipath.com/activities/other/latest/workflow/if-else-if"
+	            }
+	        ],
+	
+	        // 3.10 Debugging Tools
+	        [
+	            {
+	                text: "Debugging Your Automation Project",
+	                url: "https://docs.uipath.com/studiox/standalone/latest/user-guide/debugging-your-automation-project"
+	            },
+	            {
+	                text: "StudioX - Troubleshooting",
+	                url: "https://docs.uipath.com/studiox/standalone/2024.10"
+	            }
+	        ]
+	
+	    ]
+	};
+	
+	
+	// Update Level 3 references for both languages
+	["vi", "en"].forEach(lang => {
+	
+	    const level = contentData[lang].levels[3];
+	
+	    // Update general references
+	    level.refs = level3References.overview.map(ref => ({ ...ref }));
+	
+	    // Update each skill's references
+	    level.skills.forEach((skill, index) => {
+	
+	        if (level3References.skills[index]) {
+	
+	            skill.refs = level3References.skills[index].map(
+	                ref => ({ ...ref })
+	            );
+	
+	        }
+	
+	    });
+	
+	});
+  	let currentLang = 'vi';
     let currentLevel = 1;
 
     function setLanguage(lang){
